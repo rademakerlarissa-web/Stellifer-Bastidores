@@ -227,7 +227,7 @@ dialog button{position:absolute;top:10px;right:10px}
 .fluxo-txt b{display:block;font:600 20px Fraunces,Georgia,serif;color:var(--verde);margin-bottom:4px}
 .fluxo-txt .barra{display:block;height:4px;border-radius:4px;background:var(--borda);margin-top:12px;overflow:hidden}
 .fluxo-txt .barra i{display:block;height:100%;width:0;background:var(--ouro)}
-.fluxo-txt .barra i.corre{width:100%;transition:width 5s linear}
+.fluxo-txt .barra i.corre{width:100%;transition:width 10s linear}
 @media (prefers-reduced-motion:reduce){#fluxoB .no,#fluxoB .no.brilha{transition:none;transform:none}.fluxo-txt .barra i.corre{transition:none}}
 .nosite{margin-top:22px;border-radius:22px;padding:18px 22px;background:color-mix(in srgb,var(--verde-c) 55%,var(--papel));border:1.5px dashed var(--verde-m)}
 .nosite h3{display:flex;align-items:center;gap:10px;color:var(--verde);font-size:21px}
@@ -1050,7 +1050,7 @@ document.querySelectorAll(".codigo").forEach(b=>{
  pre.addEventListener("scroll",esconde,{passive:true});
 });
 
-/* bastidores: um de cada vez, a cada 5 s, começando quando a seção aparece */
+/* bastidores: um de cada vez, a cada 10 s, começando quando a seção aparece */
 {
  const nos=[...document.querySelectorAll("#fluxoB .no")],cx=document.getElementById("fluxoTxt");
  const txt=[
@@ -1064,9 +1064,9 @@ document.querySelectorAll(".codigo").forEach(b=>{
  const acende=n=>{i=n;nos.forEach((no,j)=>no.classList.toggle("brilha",j===i));cx.querySelector("b").textContent=txt[i][0];cx.querySelector("span").textContent=txt[i][1];
   barra.classList.remove("corre");void barra.offsetWidth;barra.classList.add("corre")};
  const proximo=()=>acende((i+1)%nos.length);
- const liga=()=>{if(timer)return;if(i<0)acende(0);else{barra.classList.remove("corre");void barra.offsetWidth;barra.classList.add("corre")}timer=setInterval(proximo,5000)};
+ const liga=()=>{if(timer)return;if(i<0)acende(0);else{barra.classList.remove("corre");void barra.offsetWidth;barra.classList.add("corre")}timer=setInterval(proximo,10000)};
  const desliga=()=>{clearInterval(timer);timer=null};
- nos.forEach((no,j)=>{no.tabIndex=0;no.setAttribute("role","button");const vai=()=>{desliga();acende(j);if(visivel)timer=setInterval(proximo,5000)};no.addEventListener("click",vai);no.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();vai()}})});
+ nos.forEach((no,j)=>{no.tabIndex=0;no.setAttribute("role","button");const vai=()=>{desliga();acende(j);if(visivel)timer=setInterval(proximo,10000)};no.addEventListener("click",vai);no.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();vai()}})});
  cx.querySelector("b").textContent="Por trás da tela";cx.querySelector("span").textContent="Cada etapa acende por vez. Clique numa etapa para ir direto a ela.";
  const ob=new IntersectionObserver(es=>{for(const e of es){visivel=e.isIntersecting;visivel?liga():desliga()}},{threshold:.45});
  ob.observe(document.getElementById("fluxoB"));
