@@ -7,261 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE  everyday, delicado e aconchegante, como o próprio Stellifer
-   IDEA   um capítulo "bastidores" do diário: vidro fosco sobre a pintura do vale, notas de papel, estrelas
-   PICTURE uma constelação de 12 estrelas (os requisitos) e o caminho de uma obra do navegador até o MySQL
-   COLOUR papel #f7f1df, verde-musgo #4f7249, rosa #c0707c, lilás #7f6fa3, amarelo-estrela; à noite, azul #121a2a
-   TYPE   Fraunces (títulos) + Nunito (texto), as fontes do site
-   LAYOUT cabeçalho como o do site, herói em vidro sobre a pintura, tópicos na lateral, capítulos em cartões largos */
-:root{color-scheme:light dark;
---bg:light-dark(#f7f1df,#121a2a);
---papel:light-dark(#fffaf0,#1d283c);
---vidro:light-dark(rgba(255,250,238,.80),rgba(22,31,50,.80));
---sup:light-dark(rgba(255,251,240,.92),rgba(30,41,60,.88));
---ink:light-dark(#36402f,#ece8da);
---suave:light-dark(#646d5c,#a9b2b8);
---borda:light-dark(#e4dcc4,#2e3b52);
---verde:light-dark(#4f7249,#a9cfa8);
---verde-c:light-dark(#e0ebd0,#213a38);
---verde-m:light-dark(#7fa36f,#8db795);
---rosa:light-dark(#c0707c,#e3a6b3);
---rosa-c:light-dark(#fae3e3,#3a2a3a);
---lilas:light-dark(#7f6fa3,#bcaee0);
---lilas-c:light-dark(#ece6f6,#2c2a47);
---azul:light-dark(#4a86a8,#8fc0d8);
---azul-c:light-dark(#def0f7,#1f3548);
---ouro:light-dark(#b8952e,#f1dc96);
---ouro-c:light-dark(#f8e7b3,#3a3624);
---botao:light-dark(#4f7249,#b7d8b0);
---botao-t:light-dark(#fff,#14231a);
---code:light-dark(#fbf6ea,#151e30);
---sombra:light-dark(0 10px 28px rgba(80,95,60,.12),0 10px 28px rgba(0,0,0,.35));
---ceu:light-dark(#cfe8ee,#0a101d)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito","Segoe UI",Arial,sans-serif;overflow-x:clip;position:relative}
-body::before{content:"";position:absolute;inset:0 0 auto 0;height:980px;z-index:-1;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 8%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 66%,var(--bg)),url(img/fundo.jpg) center 30%/cover no-repeat}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body::before{background:linear-gradient(to bottom,rgba(18,26,42,.25),rgba(18,26,42,.75) 66%,#121a2a),url(img/ceu.jpg) center top/cover no-repeat}}
-:root[data-theme=dark] body::before{background:linear-gradient(to bottom,rgba(18,26,42,.25),rgba(18,26,42,.75) 66%,#121a2a),url(img/ceu.jpg) center top/cover no-repeat}
-h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,64px)}
-h2{font-size:clamp(30px,3.6vw,42px)}
-h3{font-size:21px;line-height:1.25}
-p{margin:0 0 12px}
-a{color:var(--verde)}
-code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.9em;background:var(--verde-c);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-header.top{position:sticky;top:0;z-index:20;background:light-dark(#fbf6e8,#151e31);border-bottom:1px solid var(--borda)}
-.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
-.logo{font-family:"Fraunces",serif;font-weight:600;font-size:26px;color:var(--verde);text-decoration:none;display:flex;gap:8px;align-items:center}
-.logo svg{width:20px;height:20px}
-.logo small{font-family:"Nunito";font-weight:700;font-size:14px;color:var(--suave)}
-.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.top .wrap{max-width:none}
-.top nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px}
-.top nav a:hover{background:var(--verde-c)}
-.lado{position:fixed;top:0;left:0;bottom:0;width:256px;z-index:30;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 28px;background:light-dark(#fbf6e8,#151e31);border-right:1px solid var(--borda);scrollbar-width:thin}
-.lado-logo{min-height:44px;margin:0 6px 10px}
-.lado-tit{margin:6px 8px 10px;font-weight:800;font-size:13px;color:var(--suave)}
-.lado nav{display:grid;gap:6px}
-.lado .pill{display:flex;width:100%;border-radius:14px;padding:9px 12px;font-size:14.5px;line-height:1.3;box-shadow:none}
-.lado .pill.sep{margin-top:6px}
-.abre-lado{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid var(--borda);background:var(--papel);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
-.abre-lado svg{width:20px;height:20px}
-.veu{position:fixed;inset:0;z-index:25;background:rgba(10,16,29,.45)}
-@media (min-width:1100px){body{padding-left:256px}.top .logo{display:none}.veu{display:none}}
-@media (max-width:1099px){.lado{transform:translateX(-105%);transition:transform .25s ease;box-shadow:0 0 40px rgba(0,0,0,.2)}.lado.aberta{transform:none}.abre-lado{display:inline-flex}}
-@media (prefers-reduced-motion:reduce){.lado{transition:none}}
-.pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--papel);border:1px solid var(--borda);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.pill b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--verde-c);color:var(--verde);font-size:12px}
-.pill:hover,.pill.on{background:var(--botao);color:var(--botao-t);border-color:transparent}
-.pill:hover b,.pill.on b{background:rgba(255,255,255,.25);color:inherit}
-.hero{padding-top:clamp(28px,5vw,64px);padding-bottom:28px}
-.vidro{background:var(--vidro);border:1px solid color-mix(in srgb,var(--borda) 70%,transparent);border-radius:30px;box-shadow:var(--sombra)}
-.hero .vidro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:clamp(22px,4vw,44px);align-items:center}
-.selo{display:inline-block;background:var(--verde-c);color:var(--verde);font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:14px}
-.lead{font-size:18px;color:var(--suave);max-width:56ch;margin-top:16px}
-.quem{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 22px;font-size:15px}
-.quem span b{color:var(--verde)}
-.botoes{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:16px;font-weight:800;text-decoration:none;border:1px solid var(--borda);background:var(--papel);color:var(--ink)}
-.btn.p{background:var(--botao);color:var(--botao-t);border-color:transparent;box-shadow:0 6px 16px rgba(79,114,73,.25)}
-.btn:focus-visible,.pill:focus-visible,button:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
-.ceu{position:relative;border-radius:22px;background:radial-gradient(circle at 75% 20%,#33406b,#141d33 70%);padding:8px;overflow:hidden}
-.ceu svg{display:block;width:100%;height:auto}
-.ceu text{font:800 13px Nunito,sans-serif;fill:#fff7d8}
-.ceu .st{cursor:pointer}
-.ceu .st circle.halo{fill:rgba(255,236,170,.14);transition:r .2s}
-.ceu .st:hover circle.halo,.ceu .st:focus circle.halo{fill:rgba(255,236,170,.35)}
-.ceu .brilho{animation:pisca 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes pisca{50%{opacity:.55;transform:scale(.82)}}
-@media (prefers-reduced-motion:reduce){.ceu .brilho{animation:none}html{scroll-behavior:auto}}
-.legenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:12px 4px 4px;padding:0;list-style:none;font-size:13.5px;color:#e9e4cf}
-.legenda b{color:#f6d77a;margin-right:6px}
-section.cap{padding:clamp(26px,4vw,48px) 0}
-.cab{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
-.num{flex:none;width:62px;height:62px;display:grid;place-items:center;position:relative;font:600 24px Fraunces,serif;color:var(--verde)}
-.num svg{position:absolute;inset:0;width:100%;height:100%}
-.num span{position:relative;margin-top:4px}
-.pede{color:var(--suave);margin-top:8px;max-width:75ch}
-.cartao{background:var(--sup);border:1px solid var(--borda);border-radius:24px;padding:clamp(18px,2.6vw,30px);box-shadow:var(--sombra)}
-.grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.grade3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.grade4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.mt{margin-top:20px}
-.onde{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--lilas-c);color:var(--lilas);padding:4px 12px;border-radius:999px;margin:0 6px 8px 0}
-.nota{background:var(--ouro-c);border-radius:16px;padding:14px 18px;font-size:15px}
-.nota b{color:var(--ink)}
-.etq{font-size:13px;font-weight:800;color:var(--rosa);margin-bottom:6px;display:block}
-.codigo{position:relative;margin:0;border-radius:18px;background:var(--code);border:1px solid var(--borda);overflow:hidden}
-.codigo .tt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 16px;border-bottom:1px solid var(--borda);font-size:13px;font-weight:700;color:var(--suave)}
-.codigo button{font:700 13px Nunito,sans-serif;min-height:32px;padding:4px 12px;border-radius:10px;border:1px solid var(--borda);background:var(--papel);color:var(--ink);cursor:pointer}
-.codigo pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 ui-monospace,"Cascadia Code",Consolas,monospace;tab-size:4}
-.codigo{position:relative}
-.codigo pre .ln{display:inline-block;min-width:100%;padding:0 6px;margin:0 -6px;border-radius:6px;cursor:help}
-.codigo pre .ln.vazio{cursor:text}
-.codigo pre .ln:not(.vazio):hover,.codigo pre .ln.ativa{background:color-mix(in srgb,var(--ouro-c) 85%,transparent);box-shadow:inset 3px 0 0 var(--ouro)}
-.dica{position:absolute;left:14px;right:14px;z-index:5;background:var(--ink);color:var(--bg);font:600 14.5px/1.45 Nunito,sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.22);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;max-width:560px}
-.dica.on{opacity:1;transform:none}
-.dica::before{content:"";position:absolute;left:22px;width:12px;height:12px;background:inherit;transform:rotate(45deg)}
-.dica.baixo::before{top:-6px}.dica.cima::before{bottom:-6px}
-.codigo .tt .ajuda{font-weight:600;font-size:12.5px;color:var(--suave)}
-.arvore g.no-a{transition:opacity .2s}
-.arvore.foco g.no-a:not(.on){opacity:.25}
-.arvore g.no-a.on rect{stroke:var(--ouro);stroke-width:3}
-.passos li[data-k]{cursor:pointer;border-radius:12px;padding:4px;margin:-4px;transition:background .2s}
-.passos li[data-k].on{background:var(--ouro-c)}
-.no.auto{border-style:dashed;border-color:var(--ouro)}
-.no.ativo{background:color-mix(in srgb,var(--ouro) 22%,var(--papel))!important;border-color:var(--ouro);border-style:solid;box-shadow:0 0 0 3px color-mix(in srgb,var(--ouro) 35%,transparent),0 10px 28px color-mix(in srgb,var(--ouro) 35%,transparent)}
-.no{transition:background .3s,box-shadow .3s}
-.acoes{display:flex;flex-wrap:wrap;gap:8px}
-.acoes button,.sim button{font:800 14px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:14px;border:1px solid var(--borda);background:var(--papel);color:var(--ink);cursor:pointer}
-.acoes button:hover:not(:disabled),.sim button:hover:not(:disabled){background:var(--verde-c)}
-.acoes button:disabled{opacity:.4;cursor:not-allowed}
-.acoes button.p{background:var(--botao);color:var(--botao-t);border-color:transparent}
-.acoes button.r{background:var(--rosa-c);color:var(--rosa)}
-.acoes button.p:hover:not(:disabled){background:var(--botao);color:var(--botao-t);filter:brightness(1.1)}
-.acoes button.r:hover:not(:disabled){background:var(--rosa-c);filter:brightness(.96)}
-.valores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-.valor{border-radius:18px;padding:14px 16px;background:var(--papel);border:1px solid var(--borda)}
-.valor small{display:block;color:var(--suave);font-weight:700;font-size:13px}
-.valor b{font:600 clamp(30px,4vw,42px)/1.1 Fraunces,serif;color:var(--verde)}
-.valor.mudou b{color:var(--rosa)}
-.log{list-style:none;margin:0;padding:0;font:13.5px/1.5 ui-monospace,Consolas,monospace;max-height:190px;overflow:auto;border-top:1px dashed var(--borda)}
-.log li{padding:6px 0;border-bottom:1px dashed var(--borda);display:flex;gap:10px}
-.log li span{font-family:Nunito,sans-serif;color:var(--suave)}
-.estado{display:inline-block;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px}
-.campo{display:grid;gap:6px;margin:12px 0}
-.campo label{font-weight:800;font-size:14px}
-.campo input{font:16px ui-monospace,Consolas,monospace;padding:10px 12px;border-radius:12px;border:1px solid var(--borda);background:var(--papel);color:var(--ink);min-height:44px;width:100%}
-.campo input:focus{outline:3px solid var(--ouro);outline-offset:1px}
-.consulta{font:14px/1.6 ui-monospace,Consolas,monospace;background:var(--code);border:1px solid var(--borda);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}
-.consulta mark{background:var(--rosa-c);color:var(--rosa);border-radius:4px;padding:0 2px}
-.consulta mark.ok{background:var(--verde-c);color:var(--verde)}
-.veredito{font-weight:700;margin-top:10px}
-.auditlinhas td{font-size:14px}
-.k{color:var(--verde);font-weight:700}.s{color:var(--rosa)}.c{color:var(--suave);font-style:italic}.n{color:var(--azul)}.f{color:var(--lilas);font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--suave);font-weight:800;padding:8px 10px;border-bottom:2px solid var(--borda)}
-td{padding:9px 10px;border-bottom:1px solid var(--borda);vertical-align:top}
-.scroll{overflow-x:auto}
-.tag{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap}
-.t1{background:var(--verde-c);color:var(--verde)}.t2{background:var(--rosa-c);color:var(--rosa)}.t3{background:var(--lilas-c);color:var(--lilas)}.t4{background:var(--azul-c);color:var(--azul)}.t5{background:var(--ouro-c);color:var(--ink)}
-.merbox{background:var(--papel);border:1px solid var(--borda);border-radius:28px;box-shadow:var(--sombra);overflow:hidden;color:var(--ink)}
-.merbox.branco{background:#fff;color:#2b2330}
-.wrap.larga{max-width:1500px}
-.mertopo{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--borda)}
-.merbox.branco .mertopo{border-color:#eee6ee}
-.mertopo .btn{min-height:40px;padding:6px 16px}
-.merbox.branco .mertopo .btn{background:#fff;color:#2b2330;border-color:#e4dcc4}
-.legmer{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 14px Nunito,sans-serif}
-.legmer span{display:inline-flex;align-items:center;gap:6px}
-.legmer i{display:inline-block}
-.lg-ent{width:26px;height:16px;border-radius:6px;background:var(--verde-c);border:2px solid var(--verde-m)}.lg-rel{width:14px;height:14px;background:var(--rosa-c);border:2px solid var(--rosa);transform:rotate(45deg) scale(.85);border-radius:2px}.lg-at{width:11px;height:11px;border:2px solid var(--lilas);border-radius:50%}.lg-pk{font-style:normal;color:var(--ouro);font-size:18px;line-height:1}
-.lg-tot{width:28px;height:8px;border-top:2.5px solid var(--verde-m);border-bottom:2.5px solid var(--verde-m)}.lg-par{width:28px;height:2.5px;background:var(--verde-m)}
-.merscroll{overflow:auto;max-height:80vh}
-.merscroll svg{display:block;width:100%;height:auto;min-width:1000px}
-.merscroll.grande svg{width:2100px;max-width:none}
-#merSvg .ent,#merSvg .rel{cursor:pointer;transition:opacity .2s}
-#merSvg .ent:focus,#merSvg .rel:focus{outline:none}
-#merSvg.foco .ent:not(.on),#merSvg.foco .rel:not(.on){opacity:.2}
-#merSvg .sel .forma{stroke:var(--ouro);stroke-width:4.5}
-#merSvg .ent:hover .forma,#merSvg .rel:hover .forma,#merSvg .ent:focus-visible .forma,#merSvg .rel:focus-visible .forma{stroke:var(--lilas);stroke-width:4}
-.painel-tipo{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 12px;border-radius:999px;margin-bottom:8px}
-.lig{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.lig button{font:700 14px Nunito,sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--borda);background:var(--papel);color:var(--ink);cursor:pointer}
-.lig button:hover{background:var(--verde-c)}
-.cols td:first-child{white-space:nowrap}
-.cols .tag{margin:1px 4px 1px 0}
-#merRels tr{cursor:pointer}
-#merRels tr:hover td{background:var(--verde-c)}
-.mer{display:block;width:100%;border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;cursor:zoom-in}
-.mer img{display:block;width:100%;height:auto}
-dialog{border:0;padding:0;border-radius:18px;max-width:96vw;max-height:94vh;background:#fff}
-dialog::backdrop{background:rgba(10,16,29,.75)}
-dialog img{display:block;max-width:96vw;max-height:88vh}
-dialog button{position:absolute;top:10px;right:10px}
-.esq{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.9}
-.esq u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--verde)}
-.esq i{color:var(--rosa);font-style:normal;font-weight:700}
-.esq{position:relative}
-#r4 .cartao{position:relative}
-.ax{border-radius:6px;padding:0 2px;cursor:help;transition:background .15s}
-.ax:hover,.ax:focus,.ax.ativa{background:var(--ouro-c);box-shadow:inset 0 -2px 0 var(--ouro);outline:none}
-.esq div{padding:4px 6px;margin:0 -6px;border-bottom:1px dashed var(--borda);border-radius:8px;cursor:help}
-.esq div:hover,.esq div.ativa,.esq div:focus{background:color-mix(in srgb,var(--ouro-c) 85%,transparent);box-shadow:inset 3px 0 0 var(--ouro);outline:none}
-.fluxo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch;position:relative}
-.fluxo.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.no{position:relative;background:var(--papel);border:1px solid var(--borda);border-radius:20px;padding:16px 14px;margin:0 10px;text-align:center}
-.no svg{width:46px;height:46px;display:block;margin:0 auto 8px}
-.no h3{font-size:17px}
-.no p{font-size:13.5px;color:var(--suave);margin:6px 0 0}
-.no:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:14px;height:14px;border-top:3px solid var(--verde-m);border-right:3px solid var(--verde-m);transform:translateY(-50%) rotate(45deg)}
-#fluxoB .no{cursor:pointer;transition:background .6s,box-shadow .6s,transform .6s,border-color .6s}
-#fluxoB .no.brilha{background:var(--ouro-c);border-color:var(--ouro);transform:translateY(-6px);box-shadow:0 0 0 3px color-mix(in srgb,var(--ouro) 35%,transparent),0 12px 34px color-mix(in srgb,var(--ouro) 45%,transparent)}
-#fluxoB .no.brilha svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--ouro) 70%,transparent))}
-.fluxo-txt{margin:22px 10px 0;padding:16px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--borda);min-height:96px}
-.fluxo-txt b{display:block;font:600 20px Fraunces,Georgia,serif;color:var(--verde);margin-bottom:4px}
-.fluxo-txt .barra{display:block;height:4px;border-radius:4px;background:var(--borda);margin-top:12px;overflow:hidden}
-.fluxo-txt .barra i{display:block;height:100%;width:0;background:var(--ouro)}
-.fluxo-txt .barra i.corre{width:100%;transition:width 10s linear}
-@media (prefers-reduced-motion:reduce){#fluxoB .no,#fluxoB .no.brilha{transition:none;transform:none}.fluxo-txt .barra i.corre{transition:none}}
-.nosite{margin-top:22px;border-radius:22px;padding:18px 22px;background:color-mix(in srgb,var(--verde-c) 55%,var(--papel));border:1.5px dashed var(--verde-m)}
-.nosite h3{display:flex;align-items:center;gap:10px;color:var(--verde);font-size:21px}
-.nosite h3 svg{width:26px;height:26px;flex:none}
-.nosite ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
-.nosite li{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--verde-m) 35%,transparent)}
-.nosite li>b{display:block;color:var(--ink)}
-.nosite li span b{color:var(--ink)}
-.nosite li span{color:var(--suave);font-size:15px}
-@media (max-width:700px){.nosite ul{grid-template-columns:minmax(0,1fr)}}
-.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.passos li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
-.passos li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--verde-c);color:var(--verde);font-weight:800}
-.antes{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.4fr);gap:12px;align-items:center}
-.seta{font-size:34px;color:var(--verde-m);text-align:center}
-.mini{background:var(--papel);border:1px solid var(--borda);border-radius:14px;padding:10px 12px;font-size:13.5px}
-.mini b{font-family:Fraunces,serif;font-size:15px;display:block;margin-bottom:4px}
-.mini.ruim{border-color:var(--rosa);background:var(--rosa-c)}
-.arvore{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
-.arvore text{font:700 15px Nunito,sans-serif;fill:var(--ink)}
-.arvore .op{font:600 20px Fraunces,serif;fill:var(--verde)}
-.acid h3{font-size:30px;color:var(--verde)}
-.acid .cartao{padding:18px}
-.acid p{font-size:15px;margin:6px 0 0}
-.vs .ruim{border:2px solid var(--rosa)}
-.vs .bom{border:2px solid var(--verde-m)}
-.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
-.check li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--borda)}
-.check li::before{content:"✓";color:var(--verde);font-weight:800}
-footer{margin-top:30px;padding:34px 0 44px;background:color-mix(in srgb,var(--verde-c) 70%,var(--bg));border-top:1px solid var(--borda)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;font-size:15px}
-@media (max-width:900px){.hero .vidro,.grade{grid-template-columns:minmax(0,1fr)}.grade4{grid-template-columns:repeat(2,minmax(0,1fr))}.fluxo,.fluxo.f4{grid-template-columns:minmax(0,1fr);gap:18px}.no:not(:last-child)::after{right:50%;top:auto;bottom:-15px;transform:translateX(50%) rotate(135deg)}}
-@media (max-width:600px){.top nav{display:none}.grade3,.grade4,.check{grid-template-columns:minmax(0,1fr)}.antes{grid-template-columns:minmax(0,1fr)}.seta{transform:rotate(90deg)}.cab{gap:12px}.num{width:50px;height:50px;font-size:20px}table{font-size:13.5px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--borda)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:800;color:var(--suave)}.legenda{grid-template-columns:minmax(0,1fr)}}
-</style>
+<link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 
@@ -305,6 +51,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     </div>
   </div>
 </div>
+
+<!-- CONHEÇA O SITE -->
+<section class="cap" id="site">
+  <div class="wrap">
+    <div class="cab">
+      <div class="num"><svg viewBox="0 0 62 62"><path d="M31 3l6.6 21.4L59 31l-21.4 6.6L31 59l-6.6-21.4L3 31l21.4-6.6z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.5"/></svg><span>✦</span></div>
+      <div>
+        <h2>Conheça o Stellifer</h2>
+        <p class="pede">Um diário pessoal de filmes, livros, animes, mangás, séries e doramas: o que você já viu, está vendo ou quer conhecer, com notas, anotações, citações e conquistas. Estas são as partes do site e as tabelas que cada uma usa.</p>
+      </div>
+    </div>
+    <div class="telas"><article class="tela"><div class="tela-vazia"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="2.5"/><path d="M12 54c2-11 10-17 20-17s18 6 20 17" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="2.5"/></svg></div><div class="tela-c"><h3>Entrar e criar conta</h3><p>Cadastro e login. A senha é guardada como hash do bcrypt e as consultas passam pelo usuarioRepository.</p><div class="tabs"><code>usuario</code></div><div class="tela-l"><a class="btn" href="https://rademakerlarissa-web.github.io/Stellifer/login.html" target="_blank" rel="noopener">Entrar ↗</a><a class="btn" href="https://rademakerlarissa-web.github.io/Stellifer/cadastro.html" target="_blank" rel="noopener">Criar conta ↗</a></div></div></article><article class="tela"><img src="img/tela-estatisticas.jpg" alt="Tela Início e estatísticas do Stellifer" loading="lazy"><div class="tela-c"><h3>Início e estatísticas</h3><p>Resumo do diário: distribuição das notas, frequência de atividades e conquistas recentes, calculados com COUNT e SUM.</p><div class="tabs"><code>item_diario</code><code>anotacao</code><code>usuario_conquista</code></div><div class="tela-l"><a class="btn" href="https://rademakerlarissa-web.github.io/Stellifer/index.html" target="_blank" rel="noopener">Abrir o Início ↗</a></div></div></article><article class="tela"><img src="img/tela-diario.jpg" alt="Tela Meu Diário do Stellifer" loading="lazy"><div class="tela-c"><h3>Meu Diário</h3><p>Todas as obras do usuário, com abas por status, favoritas, busca e o botão para adicionar uma obra.</p><div class="tabs"><code>item_diario</code><code>obra</code><code>tipo</code><code>obra_genero</code><code>genero</code></div><div class="tela-l"><a class="btn" href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Abrir Meu Diário ↗</a></div></div></article><article class="tela"><img src="img/tela-obra.jpg" alt="Tela Página da obra do Stellifer" loading="lazy"><div class="tela-c"><h3>Página da obra</h3><p>Detalhes, gêneros, nota, favorito, editar e remover. Abre ao clicar numa obra do diário. Salvar a edição usa a transação.</p><div class="tabs"><code>obra</code><code>item_diario</code><code>obra_genero</code></div><div class="tela-l"><a class="btn" href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Meu Diário → abrir uma obra ↗</a></div></div></article><article class="tela"><img src="img/tela-anotacoes.jpg" alt="Tela Anotações e citações do Stellifer" loading="lazy"><div class="tela-c"><h3>Anotações e citações</h3><p>Anotações por episódio ou capítulo, com estrelas e imagens, na página da obra. A página Minhas anotações reúne todas.</p><div class="tabs"><code>anotacao</code></div><div class="tela-l"><a class="btn" href="https://rademakerlarissa-web.github.io/Stellifer/anotacoes.html" target="_blank" rel="noopener">Minhas anotações ↗</a></div></div></article><article class="tela"><img src="img/tela-conquistas.jpg" alt="Tela Conquistas do Stellifer" loading="lazy"><div class="tela-c"><h3>Conquistas</h3><p>Conquistas desbloqueadas e XP. Cada desbloqueio é um INSERT em usuario_conquista e dispara o gatilho de auditoria.</p><div class="tabs"><code>conquista</code><code>usuario_conquista</code><code>auditoria_conquista</code></div><div class="tela-l"><a class="btn" href="https://rademakerlarissa-web.github.io/Stellifer/conquistas.html" target="_blank" rel="noopener">Abrir Conquistas ↗</a></div></div></article><article class="tela"><img src="img/tela-perfil.jpg" alt="Tela Perfil do Stellifer" loading="lazy"><div class="tela-c"><h3>Perfil</h3><p>Dados da conta, foto, nível, XP e contadores de obras, concluídas, anotações e favoritas.</p><div class="tabs"><code>usuario</code><code>item_diario</code></div><div class="tela-l"><a class="btn" href="https://rademakerlarissa-web.github.io/Stellifer/perfil.html" target="_blank" rel="noopener">Abrir Perfil ↗</a></div></div></article></div>
+    <div class="nota mt"><b>Para os dados aparecerem:</b> as páginas buscam tudo na API em <code>localhost:3000</code>. O servidor Node (<code>node server.js</code>) e o MySQL precisam estar ligados no computador da apresentação.</div>
+  </div>
+</section>
 
 <!-- BASTIDORES -->
 <section class="cap" id="bastidores">
@@ -373,7 +134,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <div class="nota"><b>1:N</b> diário contém itens, item possui anotações. <b>N:M</b> obra e gênero, usuário e conquista: cada um vira tabela própria no modelo relacional.</div>
       </div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>Do clique às entidades</h3><ul><li><b>Criar conta</b><span>Nasce um <b>Usuário</b>, ainda sem diário.</span></li><li><b>Adicionar a primeira obra</b><span>O <b>Diário</b> é criado nesse momento. Por isso o usuário tem participação parcial em "possui".</span></li><li><b>Adicionar uma obra</b><span>Nascem uma <b>Obra</b> e um <b>Item do diário</b> ligados. Cada gênero marcado liga a obra a um <b>Gênero</b>, criado se ainda não existir.</span></li><li><b>Escolher o tipo</b><span>A obra passa a pertencer a um <b>Tipo</b> que já existe: Filme, Livro, Anime, Mangá, Série ou Dorama.</span></li><li><b>Escrever uma anotação na página da obra</b><span>Nasce uma <b>Anotação</b> ligada àquele item.</span></li><li><b>Cumprir uma meta</b><span>O usuário desbloqueia uma <b>Conquista</b>, e a <b>Auditoria</b> registra o momento.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>Do clique às entidades</h3><ul><li><b>Criar conta</b><span>Nasce um <b>Usuário</b>, ainda sem diário.</span></li><li><b>Adicionar a primeira obra</b><span>O <b>Diário</b> é criado nesse momento. Por isso o usuário tem participação parcial em "possui".</span></li><li><b>Adicionar uma obra</b><span>Nascem uma <b>Obra</b> e um <b>Item do diário</b> ligados. Cada gênero marcado liga a obra a um <b>Gênero</b>, criado se ainda não existir.</span></li><li><b>Escolher o tipo</b><span>A obra passa a pertencer a um <b>Tipo</b> que já existe: Filme, Livro, Anime, Mangá, Série ou Dorama.</span></li><li><b>Escrever uma anotação na página da obra</b><span>Nasce uma <b>Anotação</b> ligada àquele item.</span></li><li><b>Cumprir uma meta</b><span>O usuário desbloqueia uma <b>Conquista</b>, e a <b>Auditoria</b> registra o momento.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/cadastro.html" target="_blank" rel="noopener">Criar conta ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Meu Diário → Adicionar obra ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/conquistas.html" target="_blank" rel="noopener">Conquistas ↗</a></div></div>
   </div>
 </section>
 <dialog id="dlgMer"><img src="img/mer-der.png" alt="DER e MER do Stellifer"><button class="btn" id="fecharMer">Fechar</button></dialog>
@@ -414,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <div class="nota mt"><b>Do MER para as tabelas.</b> No MER as entidades só têm os próprios atributos. As chaves estrangeiras aparecem no mapeamento, e os dois relacionamentos N:M viram as tabelas <code>obra_genero</code> e <code>usuario_conquista</code>.</div>
       </div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>Onde cada chave estrangeira é preenchida</h3><ul><li><b>Adicionar uma obra</b><span><code>item_diario</code> recebe o <code>id_diario</code> do seu diário e o <code>id_obra</code> da obra recém-criada; <code>obra</code> recebe o <code>id_tipo</code> escolhido.</span></li><li><b>Marcar gêneros</b><span>Uma linha em <code>obra_genero</code> para cada gênero marcado.</span></li><li><b>Salvar uma anotação</b><span><code>anotacao.id_item</code> aponta para a obra que está aberta.</span></li><li><b>Desbloquear uma conquista</b><span><code>usuario_conquista</code> guarda o par usuário + conquista; a auditoria guarda os mesmos dois ids.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>Onde cada chave estrangeira é preenchida</h3><ul><li><b>Adicionar uma obra</b><span><code>item_diario</code> recebe o <code>id_diario</code> do seu diário e o <code>id_obra</code> da obra recém-criada; <code>obra</code> recebe o <code>id_tipo</code> escolhido.</span></li><li><b>Marcar gêneros</b><span>Uma linha em <code>obra_genero</code> para cada gênero marcado.</span></li><li><b>Salvar uma anotação</b><span><code>anotacao.id_item</code> aponta para a obra que está aberta.</span></li><li><b>Desbloquear uma conquista</b><span><code>usuario_conquista</code> guarda o par usuário + conquista; a auditoria guarda os mesmos dois ids.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Meu Diário → Adicionar obra ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/anotacoes.html" target="_blank" rel="noopener">Minhas anotações ↗</a></div></div>
   </div>
 </section>
 
@@ -442,7 +203,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="cartao"><span class="tag t2">3FN</span><h3 class="mt">Sem dependência transitiva</h3><p class="mt">O nome do tipo dependeria de <code>id_tipo</code>, não da obra. Por isso ele fica em <code>tipo</code> e a obra guarda só a chave.</p></div>
     </div>
     <div class="nota mt"><b>O que se ganha:</b> cada tipo e cada gênero existem uma vez só, e os dados da obra ficam separados de status, nota e datas, que são da experiência pessoal.</div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Marcar o mesmo gênero em várias obras</b><span>"Fantasia" fica guardado uma vez em <code>genero</code>; as obras só apontam para ele.</span></li><li><b>Editar a sinopse ou a capa</b><span>Muda só a linha da obra. Status, nota e datas continuam no item do diário.</span></li><li><b>Remover uma obra do diário</b><span>Apaga o item e as anotações. Tipos e gêneros continuam disponíveis para as outras obras.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Marcar o mesmo gênero em várias obras</b><span>"Fantasia" fica guardado uma vez em <code>genero</code>; as obras só apontam para ele.</span></li><li><b>Editar a sinopse ou a capa</b><span>Muda só a linha da obra. Status, nota e datas continuam no item do diário.</span></li><li><b>Remover uma obra do diário</b><span>Apaga o item e as anotações. Tipos e gêneros continuam disponíveis para as outras obras.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Meu Diário → abrir uma obra → Editar ↗</a></div></div>
   </div>
 </section>
 
@@ -482,7 +243,7 @@ WHERE i.favorito = 1;</pre></div>
         </div>
       </div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Aba "Favoritas" do Meu Diário</b><span>Mostra o resultado da consulta 1. A rota <code>/diario/:id/itens</code> traz a lista já com o JOIN, e a tela filtra pelo coração.</span></li><li><b>Aba "Concluídas"</b><span>Mostra o resultado da consulta 2, filtrado pelo status.</span></li><li><b>Perfil</b><span>O total de anotações vem da mesma junção diário → item → anotação da consulta 3.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Aba "Favoritas" do Meu Diário</b><span>Mostra o resultado da consulta 1. A rota <code>/diario/:id/itens</code> traz a lista já com o JOIN, e a tela filtra pelo coração.</span></li><li><b>Aba "Concluídas"</b><span>Mostra o resultado da consulta 2, filtrado pelo status.</span></li><li><b>Perfil</b><span>O total de anotações vem da mesma junção diário → item → anotação da consulta 3.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Meu Diário → abas Favoritas e Concluídas ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/perfil.html" target="_blank" rel="noopener">Perfil ↗</a></div></div>
   </div>
 </section>
 
@@ -537,7 +298,7 @@ ALTER TABLE item_diario
     CHECK (status IN ('concluida', 'em_andamento', 'abandonada', 'quero'));</pre></div>
       </div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Dar estrelas a uma obra ou anotação</b><span>O CHECK só aceita notas de 1 a 5.</span></li><li><b>Escolher o status da obra</b><span>O CHECK só aceita em andamento, concluída, abandonada e quero ler/assistir.</span></li><li><b>Cadastrar com e-mail ou nome de usuário já usado</b><span>A rota avisa "Nome de usuário ou e-mail já cadastrado", e o UNIQUE garante no banco.</span></li><li><b>Salvar uma obra sem título</b><span>A rota pede o título; o NOT NULL impede no banco.</span></li><li><b>Enviar foto de perfil ou imagens</b><span>Ficam em colunas LONGTEXT, convertidas em base64.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Dar estrelas a uma obra ou anotação</b><span>O CHECK só aceita notas de 1 a 5.</span></li><li><b>Escolher o status da obra</b><span>O CHECK só aceita em andamento, concluída, abandonada e quero ler/assistir.</span></li><li><b>Cadastrar com e-mail ou nome de usuário já usado</b><span>A rota avisa "Nome de usuário ou e-mail já cadastrado", e o UNIQUE garante no banco.</span></li><li><b>Salvar uma obra sem título</b><span>A rota pede o título; o NOT NULL impede no banco.</span></li><li><b>Enviar foto de perfil ou imagens</b><span>Ficam em colunas LONGTEXT, convertidas em base64.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Obra → estrelas e status ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/cadastro.html" target="_blank" rel="noopener">Cadastro com e-mail repetido ↗</a></div></div>
   </div>
 </section>
 
@@ -586,7 +347,7 @@ FROM item_diario
 GROUP BY status
 HAVING COUNT(*) >= 1;</pre></div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>Cada ação no site, um comando</h3><ul><li><b>Criar conta, adicionar obra, salvar anotação</b><span><b>INSERT</b> em usuario, obra, item_diario, obra_genero ou anotacao.</span></li><li><b>Editar obra, clicar no coração, editar perfil, ganhar XP</b><span><b>UPDATE</b> com WHERE pelo id.</span></li><li><b>Remover obra do diário, excluir anotação</b><span><b>DELETE</b> com WHERE pelo id, primeiro as anotações e depois o item.</span></li><li><b>Abrir Meu Diário, uma obra, o Perfil ou as Conquistas</b><span><b>SELECT</b> com JOIN e <code>WHERE id_usuario = ?</code>.</span></li><li><b>Ver as anotações de uma obra</b><span><b>ORDER BY</b> data DESC: as mais novas primeiro.</span></li><li><b>Contadores do Perfil e das Conquistas</b><span><b>COUNT</b> e <b>SUM</b> em obras, concluídas, favoritas e anotações; a contagem de anotações de cada obra é uma <b>subconsulta</b>. GROUP BY e HAVING estão nas consultas de teste.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>Cada ação no site, um comando</h3><ul><li><b>Criar conta, adicionar obra, salvar anotação</b><span><b>INSERT</b> em usuario, obra, item_diario, obra_genero ou anotacao.</span></li><li><b>Editar obra, clicar no coração, editar perfil, ganhar XP</b><span><b>UPDATE</b> com WHERE pelo id.</span></li><li><b>Remover obra do diário, excluir anotação</b><span><b>DELETE</b> com WHERE pelo id, primeiro as anotações e depois o item.</span></li><li><b>Abrir Meu Diário, uma obra, o Perfil ou as Conquistas</b><span><b>SELECT</b> com JOIN e <code>WHERE id_usuario = ?</code>.</span></li><li><b>Ver as anotações de uma obra</b><span><b>ORDER BY</b> data DESC: as mais novas primeiro.</span></li><li><b>Contadores do Perfil e das Conquistas</b><span><b>COUNT</b> e <b>SUM</b> em obras, concluídas, favoritas e anotações; a contagem de anotações de cada obra é uma <b>subconsulta</b>. GROUP BY e HAVING estão nas consultas de teste.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Meu Diário ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/anotacoes.html" target="_blank" rel="noopener">Minhas anotações ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/perfil.html" target="_blank" rel="noopener">Perfil ↗</a></div></div>
   </div>
 </section>
 
@@ -621,7 +382,7 @@ JOIN diario d ON d.id_diario = i.id_diario
 JOIN obra o ON o.id_obra = i.id_obra
 JOIN tipo t ON t.id_tipo = o.id_tipo;</pre></div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Abrir Meu Diário</b><span>A rota faz a mesma junção da view (item + obra + tipo + diário), com mais colunas como sinopse e capa.</span></li><li><b>No MySQL</b><span>A view serve para consultar as obras de um usuário direto no banco, como na demonstração, sem repetir os três JOINs.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Abrir Meu Diário</b><span>A rota faz a mesma junção da view (item + obra + tipo + diário), com mais colunas como sinopse e capa.</span></li><li><b>No MySQL</b><span>A view serve para consultar as obras de um usuário direto no banco, como na demonstração, sem repetir os três JOINs.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Meu Diário ↗</a></div></div>
   </div>
 </section>
 
@@ -670,7 +431,7 @@ BEGIN
 END</pre></div>
       </div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Cartões do diário e página da obra</b><span>O número de anotações de cada obra usa a mesma contagem da função, como subconsulta dentro da rota.</span></li><li><b>Abrir Perfil ou Conquistas, ou salvar uma obra</b><span>O Node confere as metas e grava as conquistas novas e o XP. A procedure faz esse mesmo registro direto no MySQL, sem repetir conquista.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Cartões do diário e página da obra</b><span>O número de anotações de cada obra usa a mesma contagem da função, como subconsulta dentro da rota.</span></li><li><b>Abrir Perfil ou Conquistas, ou salvar uma obra</b><span>O Node confere as metas e grava as conquistas novas e o XP. A procedure faz esse mesmo registro direto no MySQL, sem repetir conquista.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/conquistas.html" target="_blank" rel="noopener">Conquistas ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/perfil.html" target="_blank" rel="noopener">Perfil ↗</a></div></div>
   </div>
 </section>
 
@@ -711,7 +472,7 @@ WHERE id_usuario = @id_usuario_teste;
 
 ROLLBACK;  -- desfaz tudo, inclusive a auditoria</pre></div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Toda conquista que aparece desbloqueada</b><span>É um INSERT em <code>usuario_conquista</code>. O gatilho grava a auditoria na hora, sem nenhuma linha a mais no Node.</span></li><li><b>Para conferir</b><span>Desbloqueie uma conquista no site e rode <code>SELECT * FROM auditoria_conquista;</code> no MySQL.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Toda conquista que aparece desbloqueada</b><span>É um INSERT em <code>usuario_conquista</code>. O gatilho grava a auditoria na hora, sem nenhuma linha a mais no Node.</span></li><li><b>Para conferir</b><span>Desbloqueie uma conquista no site e rode <code>SELECT * FROM auditoria_conquista;</code> no MySQL.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/conquistas.html" target="_blank" rel="noopener">Conquistas ↗</a></div></div>
   </div>
 </section>
 
@@ -760,7 +521,7 @@ WHERE status = 'concluida' AND nota >= 4;</pre></div>
         </div>
       </div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Abrir a página de uma obra</b><span>As anotações são buscadas por <code>id_item</code> e ordenadas por data: é o caso do <code>idx_anotacao_item_data</code>.</span></li><li><b>Abrir Conquistas ou Perfil</b><span>A busca das conquistas do usuário é o caso do <code>idx_usuario_conquista_usuario</code>.</span></li><li><b>Estatísticas e filtros por status e nota</b><span><code>idx_item_diario_status_nota</code> e <code>idx_item_diario_data_inicio</code>.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Abrir a página de uma obra</b><span>As anotações são buscadas por <code>id_item</code> e ordenadas por data: é o caso do <code>idx_anotacao_item_data</code>.</span></li><li><b>Abrir Conquistas ou Perfil</b><span>A busca das conquistas do usuário é o caso do <code>idx_usuario_conquista_usuario</code>.</span></li><li><b>Estatísticas e filtros por status e nota</b><span><code>idx_item_diario_status_nota</code> e <code>idx_item_diario_data_inicio</code>.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Meu Diário → abrir uma obra ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/conquistas.html" target="_blank" rel="noopener">Conquistas ↗</a></div></div>
   </div>
 </section>
 
@@ -827,7 +588,7 @@ ROLLBACK;    -- o saldo volta ao que era</pre></div>
       <div class="cartao"><h3>I</h3><b>Isolamento</b><p>Outra conexão não enxerga a obra pela metade.</p></div>
       <div class="cartao"><h3>D</h3><b>Durabilidade</b><p>Depois do COMMIT, a mudança sobrevive até a uma queda do servidor.</p></div>
     </div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Editar uma obra e clicar em Salvar</b><span>Título, gêneros e dados pessoais são gravados numa única transação.</span></li><li><b>Se algo falhar no meio</b><span>O ROLLBACK desfaz tudo, a obra fica como estava e a tela mostra "Erro ao atualizar a obra."</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Editar uma obra e clicar em Salvar</b><span>Título, gêneros e dados pessoais são gravados numa única transação.</span></li><li><b>Se algo falhar no meio</b><span>O ROLLBACK desfaz tudo, a obra fica como estava e a tela mostra "Erro ao atualizar a obra."</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/diario.html" target="_blank" rel="noopener">Meu Diário → abrir uma obra → Editar → Salvar ↗</a></div></div>
   </div>
 </section>
 
@@ -911,7 +672,7 @@ SELECT * FROM usuario WHERE email = '' OR '1'='1'
       </div>
     </div>
     <div class="nota mt"><b>Mais uma camada:</b> a senha nunca é guardada em texto. O cadastro grava o hash do <code>bcrypt</code>, e o login compara com <code>bcrypt.compare</code>.</div>
-    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Criar conta</b><span><code>server.js</code> chama <code>encontrarDuplicado</code> e <code>criar</code> do repositório, com a senha já criptografada.</span></li><li><b>Entrar</b><span><code>encontrarPorIdentificacao</code> busca por e-mail ou nome de usuário, e o bcrypt compara a senha.</span></li><li><b>Todas as outras ações</b><span>Diário, obra, anotações e perfil também enviam os valores por <code>?</code>, nunca colados no SQL.</span></li></ul></div>
+    <div class="nosite"><h3><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3l14 8-6 1.6L17.5 20l-2.8 1.3-3.4-7.4L6 18z" fill="var(--verde-c)" stroke="var(--verde)" stroke-width="1.8" stroke-linejoin="round"/></svg>No site</h3><ul><li><b>Criar conta</b><span><code>server.js</code> chama <code>encontrarDuplicado</code> e <code>criar</code> do repositório, com a senha já criptografada.</span></li><li><b>Entrar</b><span><code>encontrarPorIdentificacao</code> busca por e-mail ou nome de usuário, e o bcrypt compara a senha.</span></li><li><b>Todas as outras ações</b><span>Diário, obra, anotações e perfil também enviam os valores por <code>?</code>, nunca colados no SQL.</span></li></ul><div class="abrir"><span>Mostrar no Stellifer:</span><a href="https://rademakerlarissa-web.github.io/Stellifer/login.html" target="_blank" rel="noopener">Entrar ↗</a><a href="https://rademakerlarissa-web.github.io/Stellifer/cadastro.html" target="_blank" rel="noopener">Criar conta ↗</a></div></div>
   </div>
 </section>
 
@@ -932,294 +693,15 @@ SELECT * FROM usuario WHERE email = '' OR '1'='1'
   </div>
 </footer>
 
-<script src="mer.js"></script>
-<script src="explica.js"></script>
-<script>
-{
-const req=[
- ["MER","Modelagem conceitual","MER interativo · 1:N Diário→Item · N:M Obra↔Gênero e Usuário↔Conquista"],
- ["Relacional","Modelo relacional","DER com 11 tabelas, PK e FK, de sql/Stellifer_db1.sql"],
- ["3FN","Normalização","obra separada de item_diario; tipo e gênero em tabelas próprias"],
- ["Álgebra","Álgebra relacional","favoritas, concluídas e usuários com anotações"],
- ["DDL","DDL","CREATE TABLE, CHECK, UNIQUE e ALTER TABLE"],
- ["DML","DML","INSERT de tipos, UPDATE/DELETE nas rotas, SELECTs de teste"],
- ["View","Visão","vw_obras_usuario"],
- ["Função","Função e procedure","fn_contar_anotacoes e sp_registrar_conquista"],
- ["Gatilho","Gatilho","trg_auditoria_conquista → auditoria_conquista"],
- ["Índice","Índice","idx_item_diario_status_nota com EXPLAIN"],
- ["Transação","Transação","edição de obra com COMMIT e ROLLBACK"],
- ["Conexão","Conexão","mysql2, parâmetros ? e usuarioRepository"]];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-document.getElementById("trilha").innerHTML='<a class="pill" href="#inicio"><b>✦</b>Início</a><a class="pill" href="#bastidores"><b>✦</b>Por trás da tela</a>'+req.map((r,i)=>`<a class="pill" href="#r${i+1}"><b>${i+1}</b>${r[1]}</a>`).join("")+'<a class="pill sep" href="#resumo"><b>✓</b>Resumo</a>';
-document.getElementById("legenda").innerHTML=req.map((r,i)=>`<li><b>${i+1}</b>${r[1]}</li>`).join("");
-document.getElementById("check").innerHTML=req.map((r,i)=>`<li><span><b>${i+1}. ${r[1]}</b><br><span style="color:var(--suave);font-size:14px">${esc(r[2])}</span></span></li>`).join("");
-
-const pts=[[40,232],[92,186],[66,116],[128,62],[196,96],[176,168],[238,214],[300,172],[282,104],[344,56],[384,128],[356,230]];
-const estrela=(x,y,r)=>`M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z`;
-let s=1234567;const rnd=()=>(s=s*16807%2147483647)/2147483647;
-let poeira="";for(let i=0;i<70;i++){poeira+=`<circle cx="${(rnd()*420).toFixed(1)}" cy="${(rnd()*290).toFixed(1)}" r="${(rnd()*1.2+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.5+.2).toFixed(2)}"/>`}
-const linha=pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join("");
-document.getElementById("constelacao").innerHTML=poeira+
- `<path d="${linha}" stroke="rgba(246,215,122,.45)" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>`+
- pts.map((p,i)=>`<a class="st" href="#r${i+1}" aria-label="${i+1}. ${esc(req[i][1])}"><circle class="halo" cx="${p[0]}" cy="${p[1]}" r="17"/><path class="brilho" style="animation-delay:${(i*.29).toFixed(2)}s" d="${estrela(p[0],p[1],11)}" fill="#f6d77a"/><text x="${p[0]+(p[0]>360?-24:15)}" y="${p[1]+(p[1]<80?24:-12)}">${i+1}</text></a>`).join("");
-
-const selo=n=>`<div class="num"><svg viewBox="0 0 62 62"><path d="M31 3l6.6 21.4L59 31l-21.4 6.6L31 59l-6.6-21.4L3 31l21.4-6.6z" fill="var(--ouro-c)" stroke="var(--ouro)" stroke-width="1.5"/></svg><span>${n}</span></div>`;
-document.querySelectorAll(".cab[data-n]").forEach(c=>c.insertAdjacentHTML("afterbegin",selo(c.dataset.n)));
-
-const M=window.Modelo;
-if(M){
- const sv=document.getElementById("merSvg");
- const temaPag={ent:"var(--verde-c)",entBorda:"var(--verde-m)",rx:16,entTxt:"var(--verde)",entFonte:"600 21px Fraunces, Georgia, serif",entCaixa:false,
-  los:"var(--rosa-c)",losBorda:"var(--rosa)",losTxt:"var(--rosa)",losFonte:"800 17px Nunito, sans-serif",
-  linha:"var(--verde-m)",fundo:"var(--papel)",atBorda:"var(--lilas)",atTxt:"var(--ink)",atFs:17,atFonte:"Nunito, sans-serif",pk:"var(--ouro)",estrela:true,
-  card:"var(--lilas)",cardFonte:"600 22px Fraunces, Georgia, serif",passo:24,dw:140,dh:74,eh:62};
- const est=(x,y,r,o)=>`<path d="M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z" fill="var(--ouro)" opacity="${o}"/>`;
- const enfeite=[[740,640,14,.35],[1330,660,10,.3],[1560,700,16,.28],[640,250,9,.3],[1300,250,12,.3],[30,850,11,.25],[860,1040,9,.25],[1250,1060,13,.25],[380,580,8,.3]].map(a=>est(...a)).join("");
- sv.innerHTML=`<g aria-hidden="true">${enfeite}</g>`+M.mer(0,0,temaPag);
- 
- const nomeE=k=>M.T[k].t;
- const vizinhos=id=>{const on=new Set([id]);for(const r of M.R){if(r.id===id){on.add(r.a);on.add(r.b)}else if(r.a===id||r.b===id){on.add(r.id);on.add(r.a===id?r.b:r.a)}}return on};
- let sel="item_diario";
- const foco=(id,dim=true)=>{const on=vizinhos(id);sv.classList.toggle("foco",dim);sv.querySelectorAll(".ent,.rel").forEach(g=>{g.classList.toggle("on",on.has(g.dataset.id));g.classList.toggle("sel",g.dataset.id===sel)})};
- const rotulo={PK:["PK","t5"],AI:["AUTO_INCREMENT","t4"],NN:["NOT NULL","t1"],UQ:["UNIQUE","t3"]};
- const tags=f=>f.split(" ").filter(Boolean).map(x=>{if(rotulo[x])return `<span class="tag ${rotulo[x][1]}">${rotulo[x][0]}</span>`;const[k,v]=x.split(":");if(k==="FK")return `<span class="tag t2">FK → ${esc(v)}</span>`;if(k==="DEF")return `<span class="tag t4">DEFAULT ${esc(v)}</span>`;if(k==="CK")return `<span class="tag t3">CHECK ${v==="1-5"?"1 a 5":"IN (4 valores)"}</span>`;return ""}).join("");
- const tabela=k=>`<div class="scroll mt"><table class="cols"><thead><tr><th>Coluna</th><th>Tipo</th><th>Restrições</th></tr></thead><tbody>${M.T[k].c.map(c=>`<tr><td data-l="Coluna"><code>${esc(c[0])}</code></td><td data-l="Tipo">${esc(c[1])}</td><td data-l="Restrições">${tags(c[2])}</td></tr>`).join("")}</tbody></table></div>`;
- const card=r=>`${r.ca}:${r.cb}`;
- const nm={r6:"obra_genero",r7:"usuario_conquista"};
- const painel=document.getElementById("merPainel");
- function mostra(id){
-  sel=id;foco(id,false);
-  if(M.T[id]&&M.E[id]){
-   const rs=M.R.filter(r=>r.a===id||r.b===id);
-   painel.innerHTML=`<span class="painel-tipo t1">Entidade</span><h3>${esc(nomeE(id))}</h3><p class="mt">${esc(M.T[id].d)}</p><p class="pede" style="font-size:14px">Tabela <code>${esc(id)}</code> no SQL:</p>${tabela(id)}<p class="mt" style="margin-bottom:0"><b>Relacionamentos</b></p><div class="lig">${rs.map(r=>`<button type="button" data-v="${r.id}">${esc(r.n)} ${esc(nomeE(r.a===id?r.b:r.a))} · ${card(r)}</button>`).join("")}</div>`;
-  }else{
-   const r=M.R.find(x=>x.id===id);
-   const part=(k,t)=>`<li><b>${esc(nomeE(k))}</b>: ${t?"total, toda linha participa":"parcial, pode existir sem o relacionamento"}</li>`;
-   painel.innerHTML=`<span class="painel-tipo t5">Relacionamento</span><h3>${esc(nomeE(r.a))} ${esc(r.n)} ${esc(nomeE(r.b))}</h3><p class="mt"><span class="tag ${/M/.test(r.cb)?"t2":r.ca===r.cb?"t4":"t1"}">${card(r)}</span> ${esc(r.f)}</p><ul style="padding-left:20px;margin:8px 0 12px">${part(r.a,r.ta)}${part(r.b,r.tb)}</ul>${r.at?`<p>Atributo do relacionamento: <code>${esc(r.at)}</code></p>`:""}<p><b>No modelo relacional:</b> ${r.s}</p>${nm[id]?tabela(nm[id]):""}<div class="lig">${[r.a,r.b].map(k=>`<button type="button" data-v="${k}">${esc(nomeE(k))}</button>`).join("")}</div>`;
-  }
- }
- painel.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)mostra(b.dataset.v)});
- sv.addEventListener("mouseover",e=>{const g=e.target.closest(".ent,.rel");if(g)foco(g.dataset.id)});
- sv.addEventListener("mouseleave",()=>foco(sel,false));
- sv.addEventListener("click",e=>{const g=e.target.closest(".ent,.rel");if(g)mostra(g.dataset.id)});
- sv.addEventListener("keydown",e=>{const g=e.target.closest(".ent,.rel");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();mostra(g.dataset.id)}});
- document.querySelector("#merRels tbody").innerHTML=M.R.map(r=>`<tr data-v="${r.id}"><td data-l="Relacionamento">${esc(nomeE(r.a))} <b>${esc(r.n)}</b> ${esc(nomeE(r.b))}</td><td data-l="Card."><span class="tag ${/M/.test(r.cb)?"t2":r.ca===r.cb?"t4":"t1"}">${card(r)}</span></td><td data-l="Participação">${[[r.a,r.ta],[r.b,r.tb]].map(([k,t])=>`${esc(nomeE(k))} ${t?"total":"parcial"}`).join(", ")}</td></tr>`).join("");
- document.querySelector("#merRels tbody").addEventListener("click",e=>{const t=e.target.closest("tr[data-v]");if(t){mostra(t.dataset.v);{const r=document.getElementById("merScroll").getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)window.scrollTo({top:r.top+scrollY-140,behavior:"smooth"})}}});
- const zb=document.getElementById("zoomMer"),sc=document.getElementById("merScroll");
- zb.addEventListener("click",()=>{const g=sc.classList.toggle("grande");zb.textContent=g?"Reduzir":"Ampliar"});
- mostra(sel);
-}
-
-const KW=/\b(SELECT|FROM|WHERE|JOIN|ON|AND|OR|ORDER|BY|GROUP|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|OR|REPLACE|AS|INDEX|ALTER|MODIFY|ADD|CONSTRAINT|CHECK|PRIMARY|KEY|FOREIGN|REFERENCES|NOT|NULL|UNIQUE|DEFAULT|AUTO_INCREMENT|FUNCTION|PROCEDURE|TRIGGER|RETURNS|RETURN|DETERMINISTIC|READS|SQL|DATA|BEGIN|END|IF|THEN|EXISTS|IN|AFTER|FOR|EACH|ROW|NEW|START|TRANSACTION|COMMIT|ROLLBACK|CALL|EXPLAIN|IGNORE|DESC|LIMIT|BETWEEN|IS|DISTINCT|INT|VARCHAR|TINYINT|TEXT|LONGTEXT|DATE|DATETIME|BOOLEAN|FALSE|TRUE|const|await|async|try|catch|finally|throw|return|function|require|module|exports)\b/g;
-const FN=/\b(COUNT|COALESCE|CURRENT_TIMESTAMP|fn_contar_anotacoes|sp_registrar_conquista|execute|beginTransaction|commit|rollback|release|createPool|getConnection|promise)\b/g;
-function realcaLinha(l){
- let i=l.search(/--|\/\/(?!\S*:\/)/);let cod=i<0?l:l.slice(0,i),com=i<0?"":l.slice(i);
- let out="",re=/('[^']*'|"[^"]*"|`[^`]*`)/g,last=0,m;
- const pinta=x=>esc(x).replace(KW,'<span class="k">$1</span>').replace(FN,'<span class="f">$1</span>').replace(/(?<![&#\w])(\d+)\b/g,'<span class="n">$1</span>');
- while((m=re.exec(cod))){out+=pinta(cod.slice(last,m.index))+'<span class="s">'+esc(m[0])+'</span>';last=m.index+m[0].length}
- out+=pinta(cod.slice(last));
- return out+(com?'<span class="c">'+esc(com)+'</span>':"");
-}
-const X=window.Explica;
-document.querySelectorAll(".codigo").forEach(b=>{
- const pre=b.querySelector("pre");const txt=pre.textContent;
- let ctx="";const linhas=txt.split("\n");const ex=[];
- pre.innerHTML=linhas.map((l,i)=>{const e=X?X.explicaLinha(l,ctx):"";if(X)ctx=X.contexto(l,ctx);ex.push(e);return `<span class="ln${e?"":" vazio"}" data-i="${i}"${e?' tabindex="0"':""}>${realcaLinha(l)||" "}</span>`}).join("\n");
- b.insertAdjacentHTML("afterbegin",`<div class="tt"><span>${esc(b.dataset.t||"Código")} <span class="ajuda">· passe o mouse nas linhas</span></span><button type="button">Copiar</button></div>`);
- const dica=document.createElement("div");dica.className="dica";dica.setAttribute("role","status");b.appendChild(dica);
- const bt=b.querySelector(".tt button");
- bt.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(txt);bt.textContent="Copiado"}catch(e){bt.textContent="Selecione o texto"}setTimeout(()=>bt.textContent="Copiar",1600)});
- let atual=null;
- const mostra=ln=>{
-  if(atual)atual.classList.remove("ativa");
-  const e=ex[+ln.dataset.i];if(!e){esconde();return}
-  atual=ln;ln.classList.add("ativa");dica.textContent=e;
-  const rb=b.getBoundingClientRect(),rl=ln.getBoundingClientRect();
-  const embaixo=rl.bottom-rb.top, espaco=rb.bottom-rl.bottom;
-  dica.classList.toggle("cima",espaco<90&&rl.top-rb.top>110);dica.classList.toggle("baixo",!dica.classList.contains("cima"));
-  if(dica.classList.contains("cima")){dica.style.top="";dica.style.bottom=(rb.bottom-rl.top+8)+"px"}else{dica.style.bottom="";dica.style.top=(embaixo+8)+"px"}
-  dica.classList.add("on");
- };
- const esconde=()=>{dica.classList.remove("on");if(atual){atual.classList.remove("ativa");atual=null}};
- pre.addEventListener("mouseover",e=>{const ln=e.target.closest(".ln");if(ln)mostra(ln)});
- pre.addEventListener("mouseleave",esconde);
- pre.addEventListener("focusin",e=>{const ln=e.target.closest(".ln");if(ln)mostra(ln)});
- pre.addEventListener("focusout",esconde);
- pre.addEventListener("click",e=>{const ln=e.target.closest(".ln");if(ln&&ln!==atual)mostra(ln)});
- pre.addEventListener("scroll",esconde,{passive:true});
-});
-
-/* bastidores: um de cada vez, a cada 10 s, começando quando a seção aparece */
-{
- const nos=[...document.querySelectorAll("#fluxoB .no")],cx=document.getElementById("fluxoTxt");
- const txt=[
-  ["Navegador","Você clica em Salvar, Adicionar obra ou só abre uma página. O JavaScript da página monta um JSON e chama a API com fetch."],
-  ["Express","O servidor Node recebe o pedido na rota certa, como PUT /diario/1/itens/7, confere os campos obrigatórios e se aquele item é mesmo do usuário."],
-  ["Repository","Cadastro e login pedem ao usuarioRepository, que guarda as consultas de usuário em métodos com nome. As outras rotas escrevem o SQL em rotas/stellifer.js."],
-  ["mysql2","O driver pega uma conexão do pool e envia o SQL com ? e, separados, os valores. É isso que impede SQL injection."],
-  ["MySQL","O banco valida NOT NULL, UNIQUE, CHECK e chaves estrangeiras, grava ou lê os dados, dispara o gatilho se for uma conquista e devolve o resultado, que volta em JSON até a tela."]];
- let i=-1,timer=null,visivel=false;
- const barra=cx.querySelector(".barra i");
- const acende=n=>{i=n;nos.forEach((no,j)=>no.classList.toggle("brilha",j===i));cx.querySelector("b").textContent=txt[i][0];cx.querySelector("span").textContent=txt[i][1];
-  barra.classList.remove("corre");void barra.offsetWidth;barra.classList.add("corre")};
- const proximo=()=>acende((i+1)%nos.length);
- const liga=()=>{if(timer)return;if(i<0)acende(0);else{barra.classList.remove("corre");void barra.offsetWidth;barra.classList.add("corre")}timer=setInterval(proximo,10000)};
- const desliga=()=>{clearInterval(timer);timer=null};
- nos.forEach((no,j)=>{no.tabIndex=0;no.setAttribute("role","button");const vai=()=>{desliga();acende(j);if(visivel)timer=setInterval(proximo,10000)};no.addEventListener("click",vai);no.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();vai()}})});
- cx.querySelector("b").textContent="Por trás da tela";cx.querySelector("span").textContent="Cada etapa acende por vez. Clique numa etapa para ir direto a ela.";
- const ob=new IntersectionObserver(es=>{for(const e of es){visivel=e.isIntersecting;visivel?liga():desliga()}},{threshold:.45});
- ob.observe(document.getElementById("fluxoB"));
-}
-
-/* modelo relacional: explicação por linha */
-{
- const box=document.getElementById("esqRel");
- const EX={
-  usuario:"Tabela da entidade Usuário. A chave primária id_usuario identifica cada conta. Não tem chave estrangeira: é a tabela de onde as outras partem. nome_usuario e email são UNIQUE.",
-  diario:"Relacionamento 1:1 Usuário possui Diário. A chave estrangeira id_usuario fica no diário e é UNIQUE, por isso cada usuário tem no máximo um diário.",
-  tipo:"Tabela da entidade Tipo (Filme, Livro, Anime, Mangá, Série, Dorama). Cada nome existe uma vez e as obras só apontam para ele.",
-  obra:"Relacionamento N:1 Obra pertence a Tipo. A chave vai para o lado N: id_tipo fica na obra, é NOT NULL porque a participação da obra é total.",
-  genero:"Tabela da entidade Gênero. Cada gênero é guardado uma vez só, como pede a normalização.",
-  obra_genero:"Relacionamento N:M entre Obra e Gênero, que vira tabela própria. A chave primária é composta pelas duas chaves estrangeiras: o mesmo par obra + gênero não se repete.",
-  item_diario:"Tabela central: a experiência de um usuário com uma obra. Recebe duas chaves estrangeiras, id_diario (1:N Diário contém Item) e id_obra (N:1 Item refere-se a Obra), ambas NOT NULL.",
-  anotacao:"Relacionamento 1:N Item possui Anotação. A chave id_item fica na anotação e é NOT NULL: não existe anotação sem item.",
-  conquista:"Tabela da entidade Conquista: nome, descrição e quanto XP ela dá. Não depende de nenhuma outra tabela.",
-  usuario_conquista:"Relacionamento N:M Usuário desbloqueia Conquista, que vira tabela própria com chave primária composta. data_conquista é o atributo do relacionamento.",
-  auditoria_conquista:"Tabela preenchida pelo gatilho. Tem chave primária própria (id_auditoria) e duas chaves estrangeiras, porque o mesmo par usuário + conquista pode aparecer mais de uma vez no histórico."
- };
- const dica=document.createElement("div");dica.className="dica";dica.setAttribute("role","status");box.appendChild(dica);
- let atual=null;
- const linhas=[...box.children].filter(d=>d.tagName==="DIV"&&!d.classList.contains("dica"));
- linhas.forEach(d=>{const k=d.textContent.split("(")[0].trim();if(EX[k]){d.dataset.x=EX[k];d.tabIndex=0}});
- const mostra=d=>{if(!d.dataset.x)return;if(atual)atual.classList.remove("ativa");atual=d;d.classList.add("ativa");dica.textContent=d.dataset.x;
-  const rb=box.getBoundingClientRect(),rl=d.getBoundingClientRect();
-  const cima=rb.bottom-rl.bottom<110&&rl.top-rb.top>120;
-  dica.classList.toggle("cima",cima);dica.classList.toggle("baixo",!cima);
-  if(cima){dica.style.top="";dica.style.bottom=(rb.bottom-rl.top+8)+"px"}else{dica.style.bottom="";dica.style.top=(rl.bottom-rb.top+8)+"px"}
-  dica.classList.add("on")};
- const esconde=()=>{dica.classList.remove("on");if(atual){atual.classList.remove("ativa");atual=null}};
- box.addEventListener("mouseover",e=>{const d=e.target.closest("#esqRel > div");if(d&&d!==dica)mostra(d)});
- box.addEventListener("mouseleave",esconde);
- box.addEventListener("focusin",e=>{const d=e.target.closest("#esqRel > div");if(d)mostra(d)});
- box.addEventListener("focusout",esconde);
- box.addEventListener("click",e=>{const d=e.target.closest("#esqRel > div");if(d&&d!==atual)mostra(d)});
-}
-
-/* álgebra: explicação de cada parte das expressões */
-document.querySelectorAll("#r4 .cartao").forEach(box=>{
- if(!box.querySelector(".ax"))return;
- const dica=document.createElement("div");dica.className="dica";dica.setAttribute("role","status");box.appendChild(dica);
- let atual=null;
- const mostra=el=>{if(atual)atual.classList.remove("ativa");atual=el;el.classList.add("ativa");dica.textContent=el.dataset.x;
-  const rb=box.getBoundingClientRect(),rl=el.getBoundingClientRect();
-  const cima=rb.bottom-rl.bottom<110&&rl.top-rb.top>120;
-  dica.classList.toggle("cima",cima);dica.classList.toggle("baixo",!cima);
-  if(cima){dica.style.top="";dica.style.bottom=(rb.bottom-rl.top+8)+"px"}else{dica.style.bottom="";dica.style.top=(rl.bottom-rb.top+8)+"px"}
-  dica.classList.add("on")};
- const esconde=()=>{dica.classList.remove("on");if(atual){atual.classList.remove("ativa");atual=null}};
- box.addEventListener("mouseover",e=>{const el=e.target.closest(".ax");if(el)mostra(el);else if(atual&&!e.target.closest(".dica"))esconde()});
- box.addEventListener("mouseleave",esconde);
- box.addEventListener("focusin",e=>{const el=e.target.closest(".ax");if(el)mostra(el)});
- box.addEventListener("focusout",esconde);
- box.addEventListener("click",e=>{const el=e.target.closest(".ax");if(el&&el!==atual)mostra(el)});
-});
-
-/* árvore da álgebra ligada aos passos */
-{
- const arv=document.querySelector(".arvore"),pas=document.getElementById("passosAlg");
- const acende=k=>{arv.classList.toggle("foco",!!k);arv.querySelectorAll(".no-a").forEach(g=>g.classList.toggle("on",g.dataset.k===k));pas.querySelectorAll("li").forEach(li=>li.classList.toggle("on",li.dataset.k===k))};
- for(const el of [arv,pas]){el.addEventListener("mouseover",e=>{const t=e.target.closest("[data-k]");acende(t?t.dataset.k:null)});el.addEventListener("mouseleave",()=>acende(null))}
- pas.addEventListener("focusin",e=>{const t=e.target.closest("[data-k]");if(t)acende(t.dataset.k)});pas.addEventListener("focusout",()=>acende(null));
-}
-
-/* gatilho */
-{
- const nos=[...document.querySelectorAll("#r9 .fluxo .no")],tab=document.getElementById("trgTab"),msg=document.getElementById("trgMsg");
- const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;
- let id=0,ocupado=false;const tem=new Set();const confs=[3,5,7,2,8,4];let prox=0;
- const anda=async passos=>{for(const i of passos){nos.forEach((n,j)=>n.classList.toggle("ativo",j===i));if(!calma)await new Promise(r=>setTimeout(r,650))}};
- async function roda(repetir){
-  if(ocupado)return;ocupado=true;
-  const c=repetir&&prox>0?confs[(prox-1)%confs.length]:confs[prox++%confs.length];
-  nos[0].querySelector("p").innerHTML=`<code>sp_registrar_conquista(1, ${c})</code>`;
-  if(tem.has(c)){await anda([0]);msg.textContent=`O usuário 1 já tem a conquista ${c}: o IF NOT EXISTS barra o INSERT, o gatilho não dispara e nada vai para a auditoria.`;}
-  else{
-   await anda([0,1,2,3]);tem.add(c);id++;
-   if(id===1)tab.innerHTML="";
-   tab.insertAdjacentHTML("beforeend",`<tr><td>${id}</td><td>1</td><td>${c}</td><td>INSERT</td></tr>`);
-   msg.textContent=`Conquista ${c} inserida em usuario_conquista. O gatilho gravou sozinho a linha ${id} da auditoria e a procedure somou o XP.`;
-  }
-  setTimeout(()=>nos.forEach(n=>n.classList.remove("ativo")),calma?0:900);ocupado=false;
- }
- document.getElementById("trgRodar").addEventListener("click",()=>roda(false));
- document.getElementById("trgRepetir").addEventListener("click",()=>{if(prox===0){msg.textContent="Desbloqueie uma conquista primeiro.";return}roda(true)});
-}
-
-/* transação */
-{
- let banco=50,ve=50,aberta=false;
- const $=id=>document.getElementById(id),log=$("txLog");
- const ev=(cmd,txt)=>{log.insertAdjacentHTML("afterbegin",`<li><b>${esc(cmd)}</b><span>${esc(txt)}</span></li>`)};
- const pinta=()=>{$("txBanco").textContent=banco;$("txVe").textContent=ve;$("vVe").classList.toggle("mudou",ve!==banco);
-  $("txEstado").textContent=aberta?"transação aberta":"sem transação aberta";$("txEstado").className="estado "+(aberta?"t5":"t1");
-  $("txStart").disabled=aberta;$("txCommit").disabled=!aberta;$("txRollback").disabled=!aberta};
- $("txStart").onclick=()=>{aberta=true;ev("START TRANSACTION;","Abriu. As próximas mudanças ficam pendentes.");pinta()};
- const up=d=>{ve+=d;if(aberta)ev(`UPDATE usuario SET moedas = moedas ${d>0?"+":"−"} 10 WHERE id_usuario = 1;`,`Pendente: só esta conexão vê ${ve}. Outras ainda veem ${banco} (isolamento).`);else{banco=ve;ev(`UPDATE usuario SET moedas = moedas ${d>0?"+":"−"} 10 WHERE id_usuario = 1;`,"Sem transação aberta: o MySQL confirma sozinho (autocommit).")}pinta()};
- $("txMais").onclick=()=>up(10);$("txMenos").onclick=()=>up(-10);
- $("txCommit").onclick=()=>{banco=ve;aberta=false;ev("COMMIT;",`Confirmado: ${banco} moedas gravadas para todos (durabilidade).`);pinta()};
- $("txRollback").onclick=()=>{ve=banco;aberta=false;ev("ROLLBACK;",`Desfeito: tudo volta para ${banco} (atomicidade).`);pinta()};
- ev("—","Comece por START TRANSACTION, faça UPDATEs e termine com COMMIT ou ROLLBACK.");pinta();
-}
-
-/* injeção */
-{
- const inp=document.getElementById("injEntrada"),$=id=>document.getElementById(id);
- const atualiza=()=>{
-  const v=inp.value;
-  $("injRuim").innerHTML=`SELECT * FROM usuario WHERE email = '<mark>${esc(v)}</mark>'`;
-  $("injBom").innerHTML=`SELECT * FROM usuario WHERE email = <mark class="ok">?</mark><br><span style="color:var(--suave)">valor enviado à parte:</span> ${esc(JSON.stringify(v))}`;
-  let r;
-  if(!v.includes("'"))r="Sem aspas no texto: a consulta continua igual. O perigo aparece quando alguém digita uma aspa.";
-  else if(/drop\s+table/i.test(v))r="A aspa fecha o texto e o resto vira um segundo comando: apagaria a tabela de usuários.";
-  else if(/or\s*'?\s*1\s*'?\s*=\s*'?\s*1/i.test(v))r="A aspa fecha o texto e o OR '1'='1' torna o WHERE sempre verdadeiro: voltariam todos os usuários.";
-  else r="A aspa quebra o texto: o comando muda ou dá erro de sintaxe.";
-  $("injRuimV").textContent=r;$("injRuimV").style.color="var(--rosa)";
-  $("injBomV").textContent="O banco procura um e-mail igual a esse texto, letra por letra. Nada nele é lido como comando.";$("injBomV").style.color="var(--verde)";
- };
- inp.addEventListener("input",atualiza);
- document.querySelectorAll("#r12 .acoes button[data-v]").forEach(bt=>bt.addEventListener("click",()=>{inp.value=bt.dataset.v;atualiza()}));
- atualiza();
-}
-
-const dlg=document.getElementById("dlgMer");
-document.getElementById("abrirMer").addEventListener("click",()=>{try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}});
-document.getElementById("fecharMer").addEventListener("click",()=>dlg.close());
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-
-const pills=[...document.querySelectorAll("#trilha .pill")];
-const alvos=pills.map(p=>{const h=p.getAttribute("href");return h==="#inicio"?document.querySelector(".hero"):document.querySelector(h)});
-const lado=document.getElementById("lado"),veu=document.getElementById("veu"),abre=document.getElementById("abreLado");
-const mostraPill=p=>{const t=p.offsetTop,b=t+p.offsetHeight;if(t<lado.scrollTop+60||b>lado.scrollTop+lado.clientHeight-20)lado.scrollTop=t-lado.clientHeight/2}; 
-let ativo=-1;
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=alvos.indexOf(e.target);if(i<0||i===ativo)return;ativo=i;pills.forEach((p,j)=>p.classList.toggle("on",j===i));mostraPill(pills[i])}})},{rootMargin:"-35% 0px -60% 0px"});
-const topo=()=>document.querySelector("header.top").offsetHeight+16;
-const fecha=()=>{lado.classList.remove("aberta");veu.hidden=true;abre.setAttribute("aria-expanded","false")};
-abre.addEventListener("click",()=>{const a=!lado.classList.contains("aberta");lado.classList.toggle("aberta",a);veu.hidden=!a;abre.setAttribute("aria-expanded",String(a))});
-veu.addEventListener("click",fecha);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")fecha()});
-lado.addEventListener("click",e=>{if(e.target.closest("a"))fecha()});
-document.addEventListener("click",e=>{
- const a=e.target.closest('a[href^="#"]');if(!a)return;
- const alvo=document.querySelector(a.getAttribute("href"));if(!alvo)return;
- e.preventDefault();
- const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const y=alvo.getBoundingClientRect().top+window.scrollY-topo();
- window.scrollTo({top:Math.max(0,y),behavior:calma?"auto":"smooth"});
- try{history.replaceState(null,"",a.getAttribute("href"))}catch(_){}
-});
-alvos.forEach(a=>a&&obs.observe(a));
-}
-</script>
+<script src="js/mer.js"></script>
+<script src="js/explica.js"></script>
+<script src="js/base.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/mer-interativo.js"></script>
+<script src="js/codigo.js"></script>
+<script src="js/bastidores.js"></script>
+<script src="js/explicacoes.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/navegacao.js"></script>
 </body>
 </html>

@@ -32,7 +32,9 @@ Esta página mostra o que acontece por trás da tela do Stellifer: o modelo de d
 
 ## ✨ O que dá para fazer na página
 
-- **Por trás da tela:** as etapas Navegador → Express → Repository → mysql2 → MySQL acendem uma por vez, a cada 5 segundos, quando a seção aparece na tela. Clicar numa etapa vai direto a ela.
+- **Conheça o Stellifer:** um tour pelas páginas do site (Início, Meu Diário, página da obra, anotações, conquistas e perfil), com as tabelas que cada uma usa e um botão para abrir a página.
+- **Mostrar no Stellifer:** cada item traz atalhos para a parte do site onde aquele recurso aparece em funcionamento.
+- **Por trás da tela:** as etapas Navegador → Express → Repository → mysql2 → MySQL acendem uma por vez, a cada 10 segundos, quando a seção aparece na tela. Clicar numa etapa vai direto a ela.
 - **MER interativo:** passar o mouse destaca os relacionamentos de uma entidade. Clicar mostra a tabela correspondente no SQL, com tipos e restrições, ou explica a cardinalidade e a participação de um relacionamento.
 - **Explicação linha a linha:** nos códigos, no modelo relacional e nas expressões de álgebra relacional, passar o mouse (ou tocar, no celular) mostra o que cada linha ou parte faz.
 - **Álgebra relacional:** os passos σ, ⋈ e π acendem junto com a árvore da consulta.
@@ -49,19 +51,33 @@ A página acompanha o tema claro ou escuro do sistema e funciona no celular, com
 ```text
 apresentacao/
 │
-├── index.html      página da apresentação (HTML, CSS e JavaScript)
-├── mer.js          modelo do banco e desenho do MER interativo
-├── explica.js      explicações das linhas de código
+├── index.html              estrutura da página (só HTML)
 ├── README.md
 │
+├── css/
+│   └── estilo.css          cores, temas claro e escuro, layout e animações
+│
+├── js/
+│   ├── mer.js              modelo do banco (tabelas, entidades e relacionamentos) e desenho do MER
+│   ├── explica.js          textos das explicações de cada linha de código
+│   ├── base.js             lista dos 12 requisitos e funções compartilhadas
+│   ├── inicio.js           tópicos da lateral, constelação e resumo
+│   ├── mer-interativo.js   MER interativo e painel de detalhes
+│   ├── codigo.js           realce dos códigos, botão Copiar e balões por linha
+│   ├── bastidores.js       etapas de "Por trás da tela" acendendo a cada 10 s
+│   ├── explicacoes.js      balões do modelo relacional e da álgebra relacional
+│   ├── demos.js            simulações do gatilho, da transação e do SQL injection
+│   └── navegacao.js        menu lateral, rolagem até as seções e imagem ampliada
+│
 └── img/
-    ├── der.png       DER (modelo lógico)
-    ├── mer-der.png   imagem completa com DER e MER
-    ├── fundo.jpg     ilustração do topo (tema claro)
-    └── ceu.jpg       céu estrelado (tema escuro)
+    ├── der.png             DER (modelo lógico)
+    ├── mer-der.png         imagem completa com DER e MER
+    ├── tela-*.jpg          telas do Stellifer usadas no tour
+    ├── fundo.jpg           ilustração do topo (tema claro)
+    └── ceu.jpg             céu estrelado (tema escuro)
 ```
 
-A página é estática: não precisa do servidor Node nem do MySQL para abrir. As fontes Fraunces, Nunito e Poppins são carregadas do Google Fonts.
+A página é estática: não precisa do servidor Node nem do MySQL para abrir. Já os atalhos para o Stellifer só mostram dados com o servidor Node (`node server.js`) e o MySQL ligados, porque o site busca tudo na API em `localhost:3000`. As fontes Fraunces, Nunito e Poppins são carregadas do Google Fonts.
 
 ---
 
